@@ -2702,8 +2702,9 @@
       }
     });
 
-    window.addEventListener('hashchange', () => navigate(location.hash || '#/dashboard'));
-    navigate(location.hash || '#/dashboard');
+    const defaultRoute = document.body.dataset.initialRoute || '#/dashboard';
+    window.addEventListener('hashchange', () => navigate(location.hash || defaultRoute));
+    navigate(location.hash || defaultRoute);
   }
 
   document.addEventListener('DOMContentLoaded', init);
