@@ -1,0 +1,1217 @@
+/* ==========================================================================
+   Manage My Marketing v0.2.0 — Screen-Specific Module Styles
+   Each module delivers a distinct visual composition inside the same brand.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   01. MARKETING DASHBOARD
+   -------------------------------------------------------------------------- */
+.dash-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  border-radius: var(--mmo-r-xl);
+  background: linear-gradient(125deg, #0b1b3d 0%, #152f66 65%, #1d4ed8 100%);
+  color: #ffffff;
+  margin-bottom: 20px;
+  box-shadow: var(--mmo-shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-welcome::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -50px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.22) 0%, rgba(125, 211, 252, 0) 70%);
+  pointer-events: none;
+}
+
+.dash-welcome-title {
+  font-size: var(--mmo-fs-welcome);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.dash-welcome-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #cbd5e1;
+  max-width: 580px;
+}
+
+.dash-welcome-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.dash-welcome .segmented {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.dash-welcome .seg-btn {
+  color: #e2e8f0;
+}
+
+.dash-welcome .seg-btn.active {
+  background: #ffffff;
+  color: #0b1b3d;
+}
+
+.chart-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--mmo-text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* Funnel */
+.funnel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.funnel-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.funnel-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.funnel-label {
+  font-weight: 600;
+  color: var(--mmo-text);
+}
+
+.funnel-val {
+  color: var(--mmo-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.funnel-bar-bg {
+  height: 26px;
+  border-radius: 7px;
+  background: var(--mmo-surface-subtle);
+  border: 1px solid var(--mmo-border-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.funnel-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  transition: width 500ms var(--mmo-ease-out);
+  white-space: nowrap;
+}
+
+/* Activity Feed */
+.feed-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.feed-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--mmo-border-subtle);
+}
+
+.feed-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.feed-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.feed-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.feed-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.feed-text {
+  font-size: 13px;
+  color: var(--mmo-text);
+  line-height: 1.4;
+}
+
+.feed-time {
+  font-size: 11px;
+  color: var(--mmo-text-muted);
+  margin-top: 2px;
+}
+
+/* Follow-up compact list */
+.followup-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--mmo-border-subtle);
+  border-radius: var(--mmo-r-base);
+  background: var(--mmo-surface-subtle);
+  margin-bottom: 8px;
+}
+
+.followup-item:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   02. LEADS WORKSPACE — KANBAN & PIPELINE
+   -------------------------------------------------------------------------- */
+.bulk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--mmo-ui-soft-primary);
+  border: 1px solid var(--mmo-ui-primary-border);
+  border-radius: var(--mmo-r-lg);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.bulk-bar-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mmo-ui-primary);
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(250px, 1fr));
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.kanban-col {
+  background: var(--mmo-surface-subtle);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-lg);
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  transition: border-color var(--mmo-dur-fast), background var(--mmo-dur-fast);
+}
+
+.kanban-col.drag-over {
+  border-color: var(--mmo-ui-primary);
+  background: var(--mmo-ui-soft-primary);
+}
+
+.kanban-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--mmo-border-subtle);
+}
+
+.kanban-col-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mmo-text);
+}
+
+.kanban-col-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.kanban-col-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.kanban-card {
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-base);
+  padding: 12px;
+  box-shadow: var(--mmo-shadow-card);
+  cursor: grab;
+  transition: transform var(--mmo-dur-fast), box-shadow var(--mmo-dur-fast), opacity var(--mmo-dur-fast);
+}
+
+.kanban-card:hover {
+  box-shadow: var(--mmo-shadow-card-hover);
+  border-color: var(--mmo-border-strong);
+}
+
+.kanban-card.dragging {
+  opacity: 0.48;
+  transform: rotate(1.5deg) scale(0.98);
+  cursor: grabbing;
+}
+
+.kanban-card-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mmo-text);
+  margin-bottom: 2px;
+}
+
+.kanban-card-co {
+  font-size: 12px;
+  color: var(--mmo-text-muted);
+  margin-bottom: 10px;
+}
+
+.kanban-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--mmo-border-subtle);
+  font-size: 11px;
+  color: var(--mmo-text-muted);
+}
+
+/* Pipeline View */
+.pipeline-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pipeline-stage-card {
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-lg);
+  padding: 16px 20px;
+  box-shadow: var(--mmo-shadow-card);
+}
+
+.pipeline-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.pipeline-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pipeline-lead-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--mmo-r-base);
+  border: 1px solid var(--mmo-border);
+  background: var(--mmo-surface-subtle);
+  cursor: pointer;
+  font-size: 12px;
+  transition: border-color var(--mmo-dur-fast), background var(--mmo-dur-fast);
+}
+
+.pipeline-lead-pill:hover {
+  border-color: var(--mmo-ui-primary);
+  background: var(--mmo-ui-soft-primary);
+}
+
+/* --------------------------------------------------------------------------
+   03. LEAD DETAIL
+   -------------------------------------------------------------------------- */
+.detail-hero {
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-xl);
+  padding: 20px 24px;
+  box-shadow: var(--mmo-shadow-card);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.detail-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.detail-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--mmo-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.detail-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--mmo-text-muted);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+.info-item-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mmo-text-muted);
+  margin-bottom: 3px;
+}
+
+.info-item-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mmo-text);
+  word-break: break-word;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--mmo-border);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -23px;
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--mmo-ui-primary);
+  border: 3px solid var(--mmo-surface);
+  box-shadow: 0 0 0 1px var(--mmo-ui-primary);
+}
+
+.timeline-dot.green { background: var(--mmo-success); box-shadow: 0 0 0 1px var(--mmo-success); }
+.timeline-dot.amber { background: var(--mmo-warning); box-shadow: 0 0 0 1px var(--mmo-warning); }
+.timeline-dot.purple { background: var(--mmo-purple); box-shadow: 0 0 0 1px var(--mmo-purple); }
+
+/* --------------------------------------------------------------------------
+   04. CAMPAIGNS DIRECTORY & 05. DETAIL
+   -------------------------------------------------------------------------- */
+.campaign-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.campaign-card {
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-xl);
+  overflow: hidden;
+  box-shadow: var(--mmo-shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--mmo-dur-base) var(--mmo-ease-out),
+              box-shadow var(--mmo-dur-base) var(--mmo-ease-out),
+              border-color var(--mmo-dur-base) var(--mmo-ease-out);
+}
+
+.campaign-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--mmo-shadow-card-hover);
+  border-color: var(--mmo-border-strong);
+}
+
+.campaign-card-accent {
+  height: 4px;
+  width: 100%;
+}
+
+.campaign-card-body {
+  padding: 18px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.campaign-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mmo-text);
+  cursor: pointer;
+}
+
+.campaign-title:hover {
+  color: var(--mmo-ui-primary);
+}
+
+.campaign-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--mmo-r-base);
+  background: var(--mmo-surface-subtle);
+  border: 1px solid var(--mmo-border-subtle);
+}
+
+.cm-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--mmo-text-muted);
+  text-transform: uppercase;
+}
+
+.cm-val {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mmo-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--mmo-text-secondary);
+  margin-bottom: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.media-card {
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-lg);
+  overflow: hidden;
+  background: var(--mmo-surface);
+}
+
+.media-thumb {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+
+.media-meta {
+  padding: 12px 14px;
+}
+
+/* --------------------------------------------------------------------------
+   06. JOURNEYS & FLOW BUILDER
+   -------------------------------------------------------------------------- */
+.journey-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.journey-card {
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-xl);
+  padding: 20px;
+  box-shadow: var(--mmo-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.journey-mini-flow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: var(--mmo-surface-subtle);
+  border-radius: var(--mmo-r-base);
+  border: 1px dashed var(--mmo-border-strong);
+}
+
+.mini-node {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  color: var(--mmo-text-secondary);
+}
+
+.mini-arrow {
+  color: var(--mmo-text-muted);
+  font-size: 12px;
+}
+
+/* Flow Builder Canvas inside Modal */
+.flow-canvas {
+  background: var(--mmo-surface-subtle);
+  background-image: radial-gradient(var(--mmo-border-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+  padding: 28px 20px;
+  border-radius: var(--mmo-r-lg);
+  border: 1px solid var(--mmo-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flow-node {
+  width: 100%;
+  max-width: 440px;
+  background: var(--mmo-surface);
+  border: 1.5px solid var(--mmo-border-strong);
+  border-radius: var(--mmo-r-lg);
+  padding: 14px 16px;
+  box-shadow: var(--mmo-shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color var(--mmo-dur-fast), box-shadow var(--mmo-dur-fast);
+}
+
+.flow-node:hover {
+  border-color: var(--mmo-ui-primary);
+  box-shadow: var(--mmo-shadow-card-hover);
+}
+
+.flow-node.type-start { border-left: 4px solid var(--mmo-success); }
+.flow-node.type-action { border-left: 4px solid var(--mmo-ui-primary); }
+.flow-node.type-condition { border-left: 4px solid var(--mmo-warning); }
+.flow-node.type-delay { border-left: 4px solid var(--mmo-purple); }
+.flow-node.type-end { border-left: 4px solid #0b1b3d; }
+
+.flow-node-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.flow-node-type {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mmo-text-muted);
+}
+
+.flow-node-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mmo-text);
+  margin-top: 2px;
+}
+
+.flow-node-detail {
+  font-size: 11px;
+  color: var(--mmo-text-secondary);
+  margin-top: 2px;
+}
+
+.flow-connector {
+  width: 2px;
+  height: 28px;
+  background: var(--mmo-border-strong);
+  position: relative;
+}
+
+.flow-connector::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: -4px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--mmo-border-strong);
+}
+
+.flow-node-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   07. CALL QUEUE & DIALER
+   -------------------------------------------------------------------------- */
+.dialer-layout {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.dialer-console {
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-xl);
+  box-shadow: var(--mmo-shadow-card);
+  overflow: hidden;
+  position: sticky;
+  top: 90px;
+}
+
+.dialer-head {
+  background: #0b1b3d;
+  color: #ffffff;
+  padding: 20px 22px;
+  text-align: center;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: var(--mmo-r-pill);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.live-dot.active {
+  background: #10b981;
+  animation: pulseDot 1.6s infinite;
+}
+
+.dialer-timer {
+  font-family: var(--mmo-font-mono);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dialer-contact-name {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.dialer-contact-sub {
+  font-size: 12px;
+  color: #7dd3fc;
+  margin-top: 2px;
+}
+
+.dialer-body {
+  padding: 18px 20px;
+}
+
+.dialer-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   08. REFERRERS & REWARDS
+   -------------------------------------------------------------------------- */
+.leaderboard-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--mmo-border-subtle);
+}
+
+.leaderboard-row:last-child {
+  border-bottom: none;
+}
+
+.rank-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mmo-active-track);
+  color: var(--mmo-text-secondary);
+  flex-shrink: 0;
+}
+
+.rank-badge.gold { background: #fef3c7; color: #92400e; }
+.rank-badge.silver { background: #e2e8f0; color: #334155; }
+.rank-badge.bronze { background: #ffedd5; color: #9a3412; }
+
+/* --------------------------------------------------------------------------
+   09. MARKETING AGENTS
+   -------------------------------------------------------------------------- */
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.agent-card {
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-xl);
+  padding: 20px;
+  box-shadow: var(--mmo-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.agent-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agent-avatar-wrap {
+  position: relative;
+}
+
+.avail-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--mmo-surface);
+}
+
+.avail-dot.online { background: var(--mmo-success); }
+.avail-dot.busy { background: var(--mmo-warning); }
+.avail-dot.away { background: #94a3b8; }
+
+.agent-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--mmo-r-base);
+  background: var(--mmo-surface-subtle);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   10. FIELD OPERATIONS (Forwarding Notice)
+   -------------------------------------------------------------------------- */
+.forward-wrap {
+  max-width: 780px;
+  margin: 24px auto;
+}
+
+.forward-card {
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-xl);
+  padding: 40px 36px;
+  box-shadow: var(--mmo-shadow-card);
+  text-align: center;
+}
+
+.forward-illustration {
+  max-width: 300px;
+  margin: 0 auto 24px;
+}
+
+/* --------------------------------------------------------------------------
+   11. CHANNEL CONNECTIONS
+   -------------------------------------------------------------------------- */
+.gateway-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gateway-card {
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-xl);
+  padding: 20px;
+  box-shadow: var(--mmo-shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gateway-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gateway-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gateway-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.gateway-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--mmo-r-base);
+  background: var(--mmo-surface-subtle);
+  border: 1px solid var(--mmo-border-subtle);
+  font-size: 12px;
+}
+
+.gateway-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gateway-meta-row span:first-child {
+  color: var(--mmo-text-muted);
+}
+
+.gateway-meta-row span:last-child {
+  font-weight: 600;
+  color: var(--mmo-text);
+}
+
+/* --------------------------------------------------------------------------
+   12. OUTREACH TEMPLATES & 13. EMAIL TEMPLATES
+   -------------------------------------------------------------------------- */
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.template-card {
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-xl);
+  box-shadow: var(--mmo-shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--mmo-dur-base) var(--mmo-ease-out),
+              box-shadow var(--mmo-dur-base) var(--mmo-ease-out);
+}
+
+.template-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--mmo-shadow-card-hover);
+}
+
+.template-card-preview {
+  padding: 14px 16px;
+  background: var(--mmo-preview-desk);
+  border-bottom: 1px solid var(--mmo-border);
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.template-mini-paper {
+  width: 100%;
+  background: var(--mmo-preview-paper);
+  color: var(--mmo-preview-ink);
+  border: 1px solid var(--mmo-preview-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 11px;
+  line-height: 1.45;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  max-height: 92px;
+  overflow: hidden;
+}
+
+.template-card-body {
+  padding: 16px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Split Template Editor (Always White Paper on #eef2f9 Desk) */
+.editor-split {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  min-height: 540px;
+}
+
+.editor-controls {
+  padding: 20px;
+  border-right: 1px solid var(--mmo-border);
+  overflow-y: auto;
+  max-height: 70vh;
+}
+
+.editor-desk {
+  background: var(--mmo-preview-desk) !important;
+  padding: 28px 20px;
+  overflow-y: auto;
+  max-height: 70vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.paper-preview {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+  padding: 26px 28px;
+}
+
+.email-paper-preview {
+  width: 100%;
+  max-width: 600px;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.email-preview-chrome {
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 18px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.email-preview-banner {
+  background: #0b1b3d;
+  color: #ffffff;
+  padding: 20px 28px;
+}
+
+.email-preview-body {
+  padding: 26px 28px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #1e293b;
+}
+
+.email-preview-cta {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: #2563eb;
+  color: #ffffff !important;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.email-preview-footer {
+  padding: 16px 28px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 11px;
+  color: #64748b;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Screen Responsive Overrides
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .campaign-grid,
+  .agent-grid,
+  .gateway-grid,
+  .template-grid,
+  .media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dialer-layout {
+    grid-template-columns: 330px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1023px) {
+  .dialer-layout,
+  .editor-split {
+    grid-template-columns: 1fr;
+  }
+  .dialer-console {
+    position: static;
+  }
+  .editor-controls {
+    border-right: none;
+    border-bottom: 1px solid var(--mmo-border);
+    max-height: none;
+  }
+  .editor-desk {
+    max-height: none;
+  }
+  .journey-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .campaign-grid,
+  .agent-grid,
+  .gateway-grid,
+  .template-grid,
+  .media-grid,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  .dash-welcome {
+    padding: 18px;
+  }
+  .dash-welcome-title {
+    font-size: 20px;
+  }
+  .forward-card {
+    padding: 28px 20px;
+  }
+  .paper-preview,
+  .email-preview-body {
+    padding: 20px;
+  }
+}

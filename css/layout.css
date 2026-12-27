@@ -1,0 +1,941 @@
+/* ==========================================================================
+   Manage My Marketing v0.2.0 — Application Layout & Responsive Grid
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--mmo-canvas);
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar (Always Deep Navy #0b1b3d)
+   -------------------------------------------------------------------------- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--mmo-sidebar-w);
+  background: var(--mmo-sidebar-bg);
+  color: var(--mmo-sidebar-text);
+  display: flex;
+  flex-direction: column;
+  z-index: var(--mmo-z-sidebar);
+  border-right: 1px solid var(--mmo-sidebar-border);
+  transition: width var(--mmo-dur-base) var(--mmo-ease-out),
+              transform var(--mmo-dur-slow) var(--mmo-ease-out);
+  overflow: hidden;
+  user-select: none;
+}
+
+.app-shell.sidebar-collapsed .sidebar {
+  width: var(--mmo-sidebar-w-collapsed);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--mmo-sidebar-border);
+  min-height: var(--mmo-header-h);
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb 0%, #3f7eff 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.sidebar-logo svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity var(--mmo-dur-fast) var(--mmo-ease-out);
+}
+
+.sidebar-product {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-org {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mmo-sidebar-tagline);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-version-row {
+  padding: 8px 18px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sidebar-version-pill {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 2px 8px;
+  border-radius: var(--mmo-r-pill);
+  background: var(--mmo-sidebar-active-child);
+  color: var(--mmo-sidebar-tagline);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  white-space: nowrap;
+}
+
+.sidebar-workspace-label {
+  font-size: 10px;
+  color: var(--mmo-sidebar-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-shell.sidebar-collapsed .sidebar-brand-text,
+.app-shell.sidebar-collapsed .sidebar-version-row,
+.app-shell.sidebar-collapsed .nav-group-label,
+.app-shell.sidebar-collapsed .nav-label,
+.app-shell.sidebar-collapsed .nav-badge,
+.app-shell.sidebar-collapsed .sidebar-user-meta,
+.app-shell.sidebar-collapsed .sidebar-collapse-label {
+  display: none;
+}
+
+.app-shell.sidebar-collapsed .sidebar-brand {
+  justify-content: center;
+  padding: 18px 0 14px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 12px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 99px;
+}
+
+.nav-group {
+  margin-bottom: 14px;
+}
+
+.nav-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b81a6;
+  padding: 6px 10px 6px;
+  white-space: nowrap;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: var(--mmo-r-base);
+  color: var(--mmo-sidebar-text);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--mmo-dur-fast) var(--mmo-ease-out),
+              color var(--mmo-dur-fast) var(--mmo-ease-out);
+  white-space: nowrap;
+  min-height: 38px;
+}
+
+.nav-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.nav-link:hover {
+  background: var(--mmo-sidebar-hover);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-link.active {
+  background: var(--mmo-sidebar-active-bg);
+  color: var(--mmo-sidebar-active-text);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nav-link.active:hover {
+  background: var(--mmo-sidebar-active-bg);
+  color: var(--mmo-sidebar-active-text);
+}
+
+.nav-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--mmo-r-pill);
+  background: var(--mmo-sidebar-active-child);
+  color: var(--mmo-sidebar-tagline);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-link.active .nav-badge {
+  background: var(--mmo-ui-soft-primary);
+  color: var(--mmo-ui-primary);
+}
+
+.app-shell.sidebar-collapsed .nav-link {
+  justify-content: center;
+  padding: 10px;
+}
+
+/* Tooltip when sidebar collapsed */
+.app-shell.sidebar-collapsed .nav-link::after {
+  content: attr(data-tooltip);
+  position: fixed;
+  left: 80px;
+  background: #0b1b3d;
+  color: #ffffff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: var(--mmo-shadow-popover);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-4px);
+  transition: opacity var(--mmo-dur-fast), transform var(--mmo-dur-fast);
+  z-index: var(--mmo-z-popover);
+  white-space: nowrap;
+}
+
+.app-shell.sidebar-collapsed .nav-link:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid var(--mmo-sidebar-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: var(--mmo-r-base);
+  background: var(--mmo-sidebar-active-child);
+}
+
+.app-shell.sidebar-collapsed .sidebar-user {
+  justify-content: center;
+  padding: 6px;
+}
+
+.sidebar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--mmo-r-pill);
+  background: linear-gradient(135deg, #3f7eff, #2563eb);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar-user-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sidebar-user-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user-role {
+  font-size: 11px;
+  color: var(--mmo-sidebar-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--mmo-sidebar-border);
+  border-radius: var(--mmo-r-base);
+  background: transparent;
+  color: var(--mmo-sidebar-text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 34px;
+  transition: background var(--mmo-dur-fast), color var(--mmo-dur-fast);
+}
+
+.sidebar-collapse-btn:hover {
+  background: var(--mmo-sidebar-hover);
+  color: #ffffff;
+}
+
+.sidebar-collapse-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--mmo-dur-base) var(--mmo-ease-out);
+}
+
+.app-shell.sidebar-collapsed .sidebar-collapse-btn svg {
+  transform: rotate(180deg);
+}
+
+/* Mobile Sidebar Scrim */
+.sidebar-scrim {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--mmo-scrim);
+  z-index: calc(var(--mmo-z-sidebar) - 1);
+  animation: fadeIn var(--mmo-dur-base) var(--mmo-ease-out);
+}
+
+.sidebar-scrim.open {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Main Region (Header + Workspace)
+   -------------------------------------------------------------------------- */
+.main-region {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--mmo-sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left var(--mmo-dur-base) var(--mmo-ease-out);
+}
+
+.app-shell.sidebar-collapsed .main-region {
+  margin-left: var(--mmo-sidebar-w-collapsed);
+}
+
+/* Top Header (70px) */
+.topbar {
+  position: sticky;
+  top: 0;
+  height: var(--mmo-header-h);
+  background: var(--mmo-surface);
+  border-bottom: 1px solid var(--mmo-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+  z-index: var(--mmo-z-header);
+  flex-shrink: 0;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--mmo-r-base);
+  border: 1px solid var(--mmo-border);
+  background: var(--mmo-surface);
+  color: var(--mmo-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--mmo-dur-fast), color var(--mmo-dur-fast), border-color var(--mmo-dur-fast);
+}
+
+.topbar-toggle:hover {
+  background: var(--mmo-surface-hover);
+  color: var(--mmo-text);
+  border-color: var(--mmo-border-strong);
+}
+
+.topbar-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--mmo-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breadcrumbs a {
+  color: var(--mmo-text-secondary);
+  font-weight: 500;
+}
+
+.breadcrumbs a:hover {
+  color: var(--mmo-ui-primary);
+  text-decoration: none;
+}
+
+.breadcrumbs .crumb-sep {
+  color: var(--mmo-border-strong);
+  font-size: 12px;
+}
+
+.breadcrumbs .crumb-current {
+  color: var(--mmo-text);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.global-search-wrap {
+  position: relative;
+  width: 250px;
+}
+
+.global-search-wrap svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 15px;
+  color: var(--mmo-text-muted);
+  pointer-events: none;
+}
+
+.global-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 38px 0 34px;
+  border-radius: var(--mmo-r-base);
+  border: 1px solid var(--mmo-border);
+  background: var(--mmo-surface-subtle);
+  color: var(--mmo-text);
+  font-size: 13px;
+  transition: border-color var(--mmo-dur-fast), background var(--mmo-dur-fast), box-shadow var(--mmo-dur-fast);
+}
+
+.global-search-input:focus {
+  outline: none;
+  border-color: var(--mmo-ui-primary);
+  background: var(--mmo-surface);
+  box-shadow: 0 0 0 3px var(--mmo-ui-soft-primary);
+}
+
+.search-kbd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  color: var(--mmo-text-muted);
+  pointer-events: none;
+}
+
+.global-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  min-width: 300px;
+  background: var(--mmo-surface);
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-lg);
+  box-shadow: var(--mmo-shadow-popover);
+  padding: 6px;
+  z-index: var(--mmo-z-popover);
+  max-height: 360px;
+  overflow-y: auto;
+  display: none;
+}
+
+.global-search-results.open {
+  display: block;
+  animation: fadeInScale var(--mmo-dur-fast) var(--mmo-ease-out);
+}
+
+.search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  background: transparent;
+  border-radius: var(--mmo-r-base);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--mmo-dur-fast);
+}
+
+.search-result-item:hover {
+  background: var(--mmo-surface-hover);
+}
+
+.search-result-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mmo-text);
+}
+
+.search-result-sub {
+  font-size: 11px;
+  color: var(--mmo-text-muted);
+}
+
+.icon-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--mmo-r-base);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mmo-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--mmo-dur-fast), color var(--mmo-dur-fast), border-color var(--mmo-dur-fast);
+}
+
+.icon-btn:hover {
+  background: var(--mmo-surface-hover);
+  color: var(--mmo-text);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.notif-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mmo-danger-strong);
+  border: 1.5px solid var(--mmo-surface);
+}
+
+/* Theme Segmented Switcher in Header */
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--mmo-r-base);
+  background: var(--mmo-surface-subtle);
+  border: 1px solid var(--mmo-border);
+  gap: 2px;
+}
+
+.theme-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mmo-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--mmo-dur-fast), color var(--mmo-dur-fast), box-shadow var(--mmo-dur-fast);
+}
+
+.theme-btn:hover {
+  color: var(--mmo-text);
+}
+
+.theme-btn.active {
+  background: var(--mmo-surface);
+  color: var(--mmo-ui-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.theme-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Profile Menu */
+.profile-menu-wrap {
+  position: relative;
+}
+
+.profile-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 4px;
+  border: 1px solid var(--mmo-border);
+  border-radius: var(--mmo-r-pill);
+  background: var(--mmo-surface);
+  cursor: pointer;
+  transition: background var(--mmo-dur-fast), border-color var(--mmo-dur-fast);
+}
+
+.profile-trigger:hover {
+  background: var(--mmo-surface-hover);
+  border-color: var(--mmo-border-strong);
+}
+
+.profile-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mmo-sidebar-bg);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mmo-text);
+}
+
+.profile-trigger svg {
+  width: 14px;
+  height: 14px;
+  color: var(--mmo-text-muted);
+}
+
+/* Workspace */
+.workspace {
+  flex: 1;
+  padding: 24px;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.page-title-block {
+  min-width: 0;
+}
+
+.page-title {
+  font-size: var(--mmo-fs-page);
+  font-weight: 700;
+  color: var(--mmo-text);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.page-subtitle {
+  margin-top: 4px;
+  font-size: var(--mmo-fs-sub);
+  font-weight: 500;
+  color: var(--mmo-text-muted);
+}
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 12-Column Responsive Grid */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.col-12 { grid-column: span 12; }
+.col-9 { grid-column: span 9; }
+.col-8 { grid-column: span 8; }
+.col-7 { grid-column: span 7; }
+.col-6 { grid-column: span 6; }
+.col-5 { grid-column: span 5; }
+.col-4 { grid-column: span 4; }
+.col-3 { grid-column: span 3; }
+
+.kpi-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.kpi-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+/* Footer */
+.workspace-footer {
+  padding: 14px 24px 20px;
+  border-top: 1px solid var(--mmo-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--mmo-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .kpi-grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .workspace {
+    padding: 20px;
+  }
+  .global-search-wrap {
+    width: 200px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .grid-12 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .col-9, .col-8, .col-7, .col-6, .col-5 {
+    grid-column: span 6;
+  }
+  .col-4, .col-3 {
+    grid-column: span 3;
+  }
+  .kpi-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi-grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .profile-name {
+    display: none;
+  }
+  .global-search-wrap {
+    width: 170px;
+  }
+  .search-kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--mmo-sidebar-w) !important;
+  }
+  .app-shell.mobile-nav-open .sidebar {
+    transform: translateX(0);
+    box-shadow: var(--mmo-shadow-overlay);
+  }
+  .app-shell.sidebar-collapsed .sidebar-brand-text,
+  .app-shell.sidebar-collapsed .sidebar-version-row,
+  .app-shell.sidebar-collapsed .nav-group-label,
+  .app-shell.sidebar-collapsed .nav-label,
+  .app-shell.sidebar-collapsed .nav-badge,
+  .app-shell.sidebar-collapsed .sidebar-user-meta,
+  .app-shell.sidebar-collapsed .sidebar-collapse-label {
+    display: initial;
+  }
+  .app-shell.sidebar-collapsed .sidebar-brand {
+    justify-content: flex-start;
+    padding: 18px 18px 14px;
+  }
+  .app-shell.sidebar-collapsed .nav-link {
+    justify-content: flex-start;
+    padding: 9px 11px;
+  }
+  .app-shell.sidebar-collapsed .nav-link::after {
+    display: none;
+  }
+  .sidebar-collapse-btn {
+    display: none;
+  }
+  .main-region,
+  .app-shell.sidebar-collapsed .main-region {
+    margin-left: 0;
+  }
+  .topbar {
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .global-search-wrap {
+    display: none;
+  }
+  .workspace {
+    padding: 16px 14px;
+  }
+  .grid-12 {
+    grid-template-columns: 1fr;
+  }
+  .col-12, .col-9, .col-8, .col-7, .col-6, .col-5, .col-4, .col-3 {
+    grid-column: span 1;
+  }
+  .kpi-grid-5,
+  .kpi-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .page-actions {
+    width: 100%;
+  }
+  .page-actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 599px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  input[type="date"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  .theme-switcher {
+    display: none;
+  }
+}
+
+/* Touch Device Minimum Targets */
+@media (pointer: coarse) {
+  .btn,
+  .icon-btn,
+  .topbar-toggle,
+  .nav-link,
+  .chip,
+  .tab-btn,
+  .seg-btn,
+  .page-btn,
+  .table th.sortable {
+    min-height: 44px;
+  }
+  .icon-btn,
+  .topbar-toggle {
+    min-width: 44px;
+  }
+}
